@@ -1,0 +1,85 @@
+@extends('layouts.app')
+
+@section('title', 'Edit NAS Device')
+
+@section('content')
+    <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 max-w-4xl mx-auto">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6">Edit NAS Device</h2>
+        
+        <form action="{{ route('nas.update', $nas->id) }}" method="POST">
+            @csrf
+            @method('PUT')
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- IP Address -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">
+                        IP Address (NAS Name) <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" name="nasname" 
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                           value="{{ $nas->nasname }}"
+                           required>
+                </div>
+                
+                <!-- Shortname -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">
+                        Shortname <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" name="shortname" 
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                           value="{{ $nas->shortname }}"
+                           required>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Type -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">
+                        Type <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" name="type" 
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                           value="{{ $nas->type }}"
+                           required>
+                </div>
+                
+                <!-- Secret -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">
+                        Secret <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" name="secret" 
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                           value="{{ $nas->secret }}"
+                           required>
+                </div>
+            </div>
+            
+            <!-- Description -->
+            <div class="space-y-2 mb-8">
+                <label class="block text-sm font-medium text-gray-700">
+                    Description
+                </label>
+                <textarea name="description" rows="3"
+                          class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none">{{ $nas->description }}</textarea>
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-200">
+                <a href="{{ route('nas.index') }}" 
+                   class="inline-flex justify-center items-center px-6 py-3 border border-gray-300 rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors font-medium text-sm">
+                    <i class="fas fa-times mr-2 text-sm"></i>
+                    Cancel
+                </a>
+                <button type="submit" 
+                        class="inline-flex justify-center items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm">
+                    <i class="fas fa-save mr-2 text-sm"></i>
+                    Update NAS Device
+                </button>
+            </div>
+        </form>
+    </div>
+@endsection
